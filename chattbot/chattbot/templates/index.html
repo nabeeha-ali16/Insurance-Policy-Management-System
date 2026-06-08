@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Verification Chatbot - Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="navbar-content">
+            <div class="logo">InsureBot Pro</div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/add" class="nav-link">New Policy</a>
+                <a href="/show" class="nav-link">Policies</a>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="main-wrapper">
+
+        <div class="info-panel">
+            <div class="info-header">
+                <h3>How It Works</h3>
+            </div>
+            <div class="info-content">
+                <div class="info-item">
+                    <span class="info-icon">1.</span>
+                    <p><strong>Search</strong> by Policy Number or Name</p>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">2.</span>
+                    <p><strong>View</strong> your policy details instantly</p>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">3.</span>
+                    <p><strong>Manage</strong> your insurance policies</p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h4>Quick Actions</h4>
+                <a href="/add" class="quick-btn">Add New Policy</a>
+                <a href="/show" class="quick-btn">View All Policies</a>
+                <a href="/" class="quick-btn" onclick="downloadReport(); return false;">Download Report</a>
+                <a href="/" class="quick-btn" onclick="clearChat(); return false;">Clear Chat</a>
+            </div>
+
+            <div class="features-box">
+                <h4>Features</h4>
+                <ul class="feature-list">
+                    <li>Real-time Policy Lookup</li>
+                    <li>Instant Verification</li>
+                    <li>Policy Management</li>
+                    <li>Secure & Fast</li>
+                    <li>24/7 Available</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chat-panel">
+            <div class="chat-container">
+                
+                <div class="chat-header">
+                    <h2>Insurance Verification Assistant</h2>
+                    <p class="chat-subtitle">Ask me about your insurance policies</p>
+                </div>
+
+                <div id="chat-box" class="chat-box-enhanced">
+                    <div class="welcome-message">
+                        <h3>Welcome to InsureBot Pro</h3>
+                        <p>Enter your policy number or name to get started</p>
+                    </div>
+                </div>
+
+            
+                <div class="input-area-enhanced">
+                    <input type="text" id="user-input" placeholder="Enter Policy Number or Name..." class="input-enhanced">
+                    <button onclick="sendMessage()" class="send-btn-enhanced">
+                        <span>Send</span>
+                    </button>
+                </div>
+
+                <div class="action-buttons">
+                    <button onclick="quickSearch('1001')" class="action-btn">Quick Search</button>
+                    <button onclick="showStats()" class="action-btn">Statistics</button>
+                    <button onclick="contactSupport()" class="action-btn">Support</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 InsureBot Pro. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script>
+        function clearChat() {
+            
+            document.getElementById('chat-box').innerHTML = '<div class="welcome-message"><h3>Welcome to InsureBot Pro</h3><p>Enter your policy number or name to get started</p></div>';
+            document.getElementById('user-input').value = '';
+        }
+
+        function quickSearch(id) {
+            document.getElementById('user-input').value = id;
+            sendMessage();
+        }
+
+        function showStats() {
+        
+            window.location.href = '/show';
+        }
+
+        function contactSupport() {
+
+            alert('Support Information\n\nEmail: support@insurebot.com\nPhone: 1-800-INSURE (1-800-467-8733)\nAvailable: 24/7');
+        }
+
+        function downloadReport() {
+            alert('Report Feature\n\nThis feature is coming soon. You will be able to download policy reports as PDF.');
+        }
+    </script>
+</body>
+</html>
